@@ -43,4 +43,4 @@ Fish is the login shell; all shell config (PATH, aliases, functions, prompt) liv
 
 **Tasks here are worked in per-task worktrees** (`claude/skills/workspace-tree.md`): `/next`, and work started any other way, enters a tree under `.claude/worktrees/` before planning or editing.
 
-**This repo opts in to worktree integration:** from a linked worktree of this repo, `/ship` may integrate into `master` and push (`/commit` only commits). The opt-in is read from `origin/master`, so it takes effect only once this section has been pushed there. The dotfiles install links `$HOME` into the main checkout, so a change made in a worktree only takes effect once it is integrated there.
+**This repo opts in to worktree integration:** from a linked worktree of this repo, `/ship` may integrate into `main` and push (`/commit` only commits). The opt-in is read from `origin/main`, so it takes effect only once this section has been pushed there. The dotfiles install links `$HOME` into the main checkout, so a change made in a worktree only takes effect once it is integrated there.
