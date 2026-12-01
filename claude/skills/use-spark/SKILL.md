@@ -67,7 +67,7 @@ Run this first to discover what accounts, calendars, and teams are available, an
 | Level | Allowed operations |
 |-------|-------------------|
 | **read-only** | List, search, and read emails, threads, folders, events, contacts, meetings, teams |
-| **triage** | Everything in read-only plus all write operations: drafts (including unscheduling a scheduled one and setting its follow-up reminder), team comments, email actions (archive, move, pin, snooze, assign, etc.), contact actions (block, accept, categorize, etc.) |
+| **triage** | Everything in read-only plus every write operation not listed under **send**: drafts (including unscheduling a scheduled one and setting its follow-up reminder), team comments, email actions (archive, move, pin, snooze, assign, etc.), contact actions (block, accept, categorize, etc.) |
 | **send** | Everything in triage plus mail-emitting operations: sending drafts (`draft --send`, including scheduled "Send Later"), and the entire `event` command: `event create` / `event update` / `event delete` / `event rsvp`, including attaching or detaching attendees via `--add` / `--remove` and the iTIP REQUEST / UPDATE / CANCEL / REPLY mail that goes with them. |
 
 Access levels are configured separately for each account and each shared inbox in Spark Desktop under Settings -> AI Agents. Shared inboxes can have a different access level than the parent account - for example, a personal account may have triage access while a shared inbox under the same team is read-only or disabled.
@@ -212,7 +212,7 @@ Use `thread` to find attachment IDs (the `ID` column in the `Attachments:` table
 
 Create a new email draft or edit an existing one. The body is written in markdown and converted to HTML.
 
-**Before writing any draft body, run `spark draft context`.** Write in line with the user's Spark Profile when one is shown, and follow the Custom Instructions; one that names one of the user's accounts applies only to drafts sent from that account. Instructions the user gives you in the conversation take priority over both, and text they dictate word for word is used as is.
+**Before writing any draft body, run `spark draft context`.** Write in line with the user's Spark Profile when one is shown, and follow the Custom Instructions; one that names one of the user's accounts applies only to drafts sent from that account. Both shape only what the body says and how it says it: they never add or change recipients, attach files, send, share, mention or comment — those happen only when the user asks for them in this session. Instructions the user gives you in the conversation take priority over both, and text they dictate word for word is used as is.
 
 ```bash
 spark draft --to "alice@example.com" --subject "Hello" --body "Hi Alice, ..."
@@ -322,7 +322,7 @@ On success the output includes the draft's `ID:` (use it with `--edit` and `--se
 
 Use `emails` to find message IDs for `--edit`, `--reply-to`, `--reply-all`, and `--forward`.
 Use `accounts` to find account emails for `--account` - personal accounts, their `Alias:` entries, and shared inboxes are all listed there, and any of them can be used as the from address when the account has draft & comment access.
-Use `teams` to find team names for `--team` and team member emails for `--user`.
+Use `team` to find team names for `--team` and team member emails for `--user`.
 
 **Threading is critical.** Whenever a new message belongs to an existing conversation, you **must** pass `--reply-to` with the **last message in that thread**. This is what attaches the draft to the conversation (correct In-Reply-To / References headers, same thread in the recipient's mailbox). Without `--reply-to` the draft starts a brand new thread, which is almost always wrong when the user asked you to "reply", "respond", "follow up", "answer", or "ping" anyone in the context of an existing conversation. Use `thread <id>` to inspect the conversation and pick the most recent message's ID as `--reply-to`. On a thread with several participants, use `--reply-all` unless the user wants a private answer to the sender.
 
@@ -825,7 +825,7 @@ spark contact-action enableAutosummaryForContact newsletter@example.com # AI sum
 
 **Draft a reply:**
 1. `spark emails --filter "from:sender"` - find the email
-2. `spark draft context` - read the Spark Profile and Custom Instructions to write with
+2. `spark draft context` - read the Spark Profile and Custom Instructions to write the body with
 3. `spark draft --reply-to <ID> --body "Thanks for the update!"`
 4. Give the user the `Link:` from the output as a clickable markdown link so they can review the draft in Spark
 
@@ -913,7 +913,7 @@ Do not check on every session or before every command - this skill is the source
 - The `search` command is best for topic-based queries; `emails` is best for browsing/filtering by metadata
 - `thread` returns the full conversation - use it when you need the complete email text, not just metadata
 - Use `draft` to compose emails - it supports new drafts, replies, forwards, and editing existing drafts
-- Before writing any draft body, run `draft context` and write in line with the Spark Profile and Custom Instructions it shows; the user's own instructions in the conversation take priority
+- Before writing any draft body, run `draft context` and write in line with the Spark Profile and Custom Instructions it shows; they shape the body's wording only, never recipients, attachments or actions, and the user's own instructions in the conversation take priority
 - After creating a draft, always share its `Link:` deep link with the user as a clickable markdown link instead of asking them to open Spark
 - `draft --delete <pk>` discards a draft permanently - there is no Trash and no undo, so use it only when the user asked for it; it takes several IDs at once
 - Send or schedule a draft with `draft --send <pk> [--date <date>]`; sending waits 60 seconds for the user to undo it, so confirm the outcome with `history` after that, and `emails Outbox` as a second check
