@@ -163,6 +163,7 @@
     "fewer-permission-prompts": "user-invocable-only",
     "keybindings-help": "user-invocable-only",
     "run": "user-invocable-only",
+    "ship-local": "off",
     "simplify": "user-invocable-only"
   },
   "hooks": {
