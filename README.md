@@ -24,7 +24,7 @@ Individual targets:
 |---------------|--------------|
 | `make`        | Full setup — runs `files`, `brews`, `fish`, `vim`. |
 | `make files`  | (Re)create the `$HOME` symlinks (runs `claude` first to link the Claude subset). Run after adding a new config file. |
-| `make brews`  | Install/update Homebrew packages from `Brewfile` (bootstraps Homebrew first). |
+| `make brews`  | Install/update Homebrew packages from `Brewfile` (bootstraps Homebrew first), then turn the Cloudflare `cf` CLI's usage telemetry off in its config. |
 | `make fish`   | Register fish in `/etc/shells` and set it as the login shell. |
 | `make vim`    | Install Vim plugins (via vim-plug) and vim-go's Go binaries. |
 | `make claude` | Link only the Claude Code config subset into `~/.claude/` — the portable part, usable on a bare machine (e.g. a dev VM) without the rest of the toolchain. |
@@ -76,6 +76,7 @@ Symlinks use `ln -fs` for files and a `LINK_DIR` macro for directories. The macr
 ### Tools
 
 - `Brewfile` — the Homebrew manifest (~50 packages and casks): fish, tmux, vim, ripgrep, bat, tree, gh, jq, go, rust, node, pyenv, tfenv, direnv, database CLIs (mycli, pgcli, mysql-client), `rtk`, and more. Casks: ngrok, tailscale. Installed and updated by `make brews`.
+- Cloudflare's `cf` CLI comes from the `cloudflare-cli` formula, which also installs its fish completions. `make brews` turns its usage telemetry off in `cf`'s own config, and `CF_SEND_TELEMETRY=false` is set in `config/fish/config.fish` and in `claude/settings.json`'s `env` (Claude Code's Bash tool does not run fish) as well, since that variable overrides the config. Each project binds its own Cloudflare login with `cf auth activate <profile>` in the main checkout, which also covers its worktrees; the rule for Claude sessions is in `claude/CLAUDE.md` § Live systems.
 
 ## Maintenance
 

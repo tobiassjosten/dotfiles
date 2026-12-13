@@ -1,5 +1,6 @@
 {
   "env": {
+    "CF_SEND_TELEMETRY": "false",
     "CLAUDE_CODE_DISABLE_FEEDBACK_SURVEY": "1"
   },
   "attribution": {
@@ -66,6 +67,11 @@
       "Bash(direnv exec . terraform fmt:*)",
       "Bash(direnv exec . terraform providers:*)",
       "Bash(direnv exec . printenv CLOUDSDK_CONFIG)",
+      "Bash(cf auth list)",
+      "Bash(cf auth whoami)",
+      "Bash(cf cli search:*)",
+      "Bash(cf docs search:*)",
+      "Bash(cf schema:*)",
       "Bash(fly:*)",
       "Bash(sqlfluff:*)",
       "WebFetch(domain:developers.cloudflare.com)",
