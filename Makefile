@@ -40,10 +40,13 @@ vim:
 homebrew:
 	@which brew > /dev/null || (/bin/bash -c "$$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)" && eval "$$(/opt/homebrew/bin/brew shellenv)" && brew analytics off)
 
+# cf, Cloudflare's CLI, sends usage telemetry by default; turning it off in its
+# own config covers every shell, and that call carries the opt-out itself.
 .PHONY: brews
 brews: homebrew
 	brew update
 	brew bundle
+	CF_SEND_TELEMETRY=false cf cli telemetry disable
 
 .PHONY: fish
 fish: brews

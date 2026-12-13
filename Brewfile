@@ -1,6 +1,7 @@
 brew "backlog-md"
 brew "bat"
 brew "ccusage"
+brew "cloudflare-cli"
 brew "cmake"
 brew "coreutils"
 brew "difftastic"

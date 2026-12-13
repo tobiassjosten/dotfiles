@@ -20,6 +20,9 @@ set -gx EDITOR vim
 set -gx VISUAL $EDITOR
 set -gx PAGER less
 
+# Opt out of the Cloudflare cf CLI's usage telemetry, which is on by default.
+set -gx CF_SEND_TELEMETRY false
+
 # herdr renders OSC 8 hyperlinks but sets TERM_PROGRAM=herdr, which hyperlink
 # detection (Claude Code's included) doesn't recognise, so force them inside it.
 if set -q HERDR_ENV
