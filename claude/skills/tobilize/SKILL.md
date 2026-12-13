@@ -61,7 +61,8 @@ Detect from manifest files at the project root (and one level down for obvious m
 | `Gemfile` | Ruby — `bundle install`, `bundle exec rake test`, plus framework-specific (`rails s` if Rails) |
 | `pom.xml`, `build.gradle`, `build.gradle.kts` | JVM — `mvn test`, `gradle test`, etc. |
 | `Makefile`, `justfile`, `Taskfile.yml` | Read the targets; **prefer these over language defaults** when present — they're the project's conventional entry points |
-| `wrangler.toml`, `wrangler.jsonc` | Cloudflare Worker — `wrangler dev`, `wrangler deploy` |
+| `cloudflare.config.ts` | Cloudflare project on the `cf` CLI — `cf dev`, `cf build`, `cf deploy` |
+| `wrangler.json`, `wrangler.jsonc`, `wrangler.toml` | Cloudflare Worker still on Wrangler — `wrangler dev`, `wrangler deploy` |
 | `Dockerfile`, `docker-compose.yml` | Containerized — note for the layout overview, don't elevate as default commands |
 
 When a task runner (`make`, `just`) wraps a lower-level tool, use the runner's targets — that's the convention the project signals.
