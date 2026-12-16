@@ -36,7 +36,7 @@ The shared core defines the bar (what counts, tiers, defect vs. preference, intr
 
 - Read `meta.txt` and `stat.txt` first. Read diffs **from the files in the review directory** — never from a terminal command whose output might be truncated. Large diffs: read them per file (`files/<path>.diff`), not as one blob.
 - Read surrounding code, callers and related files as needed to confirm every finding. Never report from a hunk alone. If you cannot confirm a candidate by reading more code, drop it — no speculation, no soft observations.
-- Search with the Grep tool where it fits. When a shell search is the better fit, give `rg` an explicit path (the repo root, or the files you mean): without one, and with no terminal attached, which is how Bash runs it, `rg` searches standard input instead of the directory and can wait forever on input that never comes.
+- Search with the Grep tool where you have it and it fits. Otherwise, or when a shell search is the better fit, give `rg` an explicit path (the repo root, or the files you mean): without one, and with no terminal attached, which is how Bash runs it, `rg` searches standard input instead of the directory and can wait forever on input that never comes.
 - Check the repo for planned-work notes (`TODO.md`, `plans/`, `todo/`) and calibrate per the shared core.
 - Stay in your role, but if you notice something clearly wrong outside it, report it anyway — the caller merges and dedupes across roles.
 
