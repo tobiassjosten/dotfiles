@@ -37,6 +37,8 @@ fish: brews
 # bare machine (e.g. a dev VM) without the rest of the dotfiles toolchain. The
 # rtk hook self-guards (see claude/rtk-hook.sh and its settings.json entry), so
 # rtk is optional here.
+# claude/agents/ is gone (its code-reviewer moved to the work plugin), so the
+# recipe drops the link an earlier install left behind.
 .PHONY: claude
 claude:
 	@missing=""; for t in jq git; do command -v $$t >/dev/null 2>&1 || missing="$$missing $$t"; done; \
@@ -49,8 +51,6 @@ claude:
 	ln -fs $(DIR)/claude/statusline-command.sh ~/.claude/statusline-command.sh
 	ln -fs $(DIR)/claude/rtk-hook.sh ~/.claude/rtk-hook.sh
 	$(call LINK_DIR,$(DIR)/claude/skills,~/.claude/skills)
-	# claude/agents/ is gone (its code-reviewer moved to the work plugin), so
-	# drop the link an earlier install left behind.
 	@if [ -L ~/.claude/agents ]; then rm ~/.claude/agents; fi
 
 .PHONY: files

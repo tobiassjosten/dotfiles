@@ -109,11 +109,9 @@ line1="${BOLD}${FG_CYAN}${dir}${RESET}"
 
 # Git info — use --no-optional-locks throughout to avoid contention
 if git -C "$cwd" rev-parse --is-inside-work-tree --no-optional-locks >/dev/null 2>&1; then
-    # Two values from one call: the label to print, and the branch name on its
-    # own.
-    head_branch=$(git -C "$cwd" --no-optional-locks symbolic-ref --short HEAD 2>/dev/null) \
-        || head_branch=""
-    branch=${head_branch:-$(git -C "$cwd" --no-optional-locks rev-parse --short HEAD 2>/dev/null)}
+    # The branch name, or the short SHA on a detached HEAD.
+    branch=$(git -C "$cwd" --no-optional-locks symbolic-ref --short HEAD 2>/dev/null \
+        || git -C "$cwd" --no-optional-locks rev-parse --short HEAD 2>/dev/null)
 
     # Single porcelain call; reuse output for all marker checks
     status_output=$(git -C "$cwd" --no-optional-locks status --porcelain 2>/dev/null)
