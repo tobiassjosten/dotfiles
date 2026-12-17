@@ -11,26 +11,6 @@ endef
 .PHONY: all
 all: files brews fish vim
 
-# The four scripts here with behavioural tests: the review skills' diff
-# preparation, which /review, /polish, /ship and the code-reviewer agent depend
-# on, the review directory and ledger they write through, the task marker, which
-# /next writes and /ship resolves its Finish gate from, and the lookup and watch
-# of the workflow runs a /ship push started. The repo's other first-party
-# scripts (claude/statusline-command.sh, claude/rtk-hook.sh,
-# claude/skills/review-pr/gh-pr.sh, tmux/scripts/minimize-sibling-pane.sh) have
-# none — they are checked by running the tool that calls them. Not part of
-# `all`.
-.PHONY: check
-check:
-	sh -n $(DIR)/claude/skills/review-diff.sh
-	sh $(DIR)/claude/skills/review-diff.test.sh
-	sh -n $(DIR)/claude/skills/review-state.sh
-	sh $(DIR)/claude/skills/review-state.test.sh
-	sh -n $(DIR)/claude/skills/task-marker.sh
-	sh $(DIR)/claude/skills/task-marker.test.sh
-	sh -n $(DIR)/claude/skills/push-runs.sh
-	sh $(DIR)/claude/skills/push-runs.test.sh
-
 .PHONY: vim
 vim:
 	vim -c 'PlugInstall' '+qall'
@@ -69,7 +49,9 @@ claude:
 	ln -fs $(DIR)/claude/statusline-command.sh ~/.claude/statusline-command.sh
 	ln -fs $(DIR)/claude/rtk-hook.sh ~/.claude/rtk-hook.sh
 	$(call LINK_DIR,$(DIR)/claude/skills,~/.claude/skills)
-	$(call LINK_DIR,$(DIR)/claude/agents,~/.claude/agents)
+	# claude/agents/ is gone (its code-reviewer moved to the work plugin), so
+	# drop the link an earlier install left behind.
+	@if [ -L ~/.claude/agents ]; then rm ~/.claude/agents; fi
 
 .PHONY: files
 files: claude
